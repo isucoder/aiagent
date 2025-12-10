@@ -1,14 +1,20 @@
 import os
+import argparse
 from dotenv import load_dotenv
 from google import genai
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Interface to Google Gemini")
+    parser.add_argument("user_prompt", type=str, help="Enter a prompt to send to Gemini")
+    args = parser.parse_args()
+
+    
     load_dotenv()
     api_key = os.environ.get("GEMINI_API_KEY")
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
         model='gemini-2.5-flash',
-        contents="Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+        contents=args.user_prompt
     )
 
     if not response.usage_metadata:
